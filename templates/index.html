@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastos Intolerant - Expense Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0F172A',
+                        darkcard: '#1E293B',
+                        darkborder: '#334155',
+                        brandPurple: '#8B5CF6',
+                        brandTeal: '#14B8A6',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Scrollbar & Utility CSS -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-100 font-sans h-full flex flex-col overflow-hidden">
+
+    <!-- Top Navbar -->
+    <header class="glass sticky top-0 z-40 px-6 py-4 flex items-center justify-between border-b border-darkborder/50">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-brandPurple to-indigo-600 p-2.5 rounded-xl text-white shadow-lg shadow-purple-900/20">
+                <i class="fa-solid fa-wallet fa-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">Gastos Intolerant</h1>
+                <p class="text-xs text-slate-400">Financial Expense Management System</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <!-- Reset Button -->
+            <button onclick="confirmReset()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-medium transition-all">
+                <i class="fa-solid fa-rotate-right text-xs"></i> Reset Database
+            </button>
+            <div class="h-6 w-px bg-darkborder"></div>
+            <div class="text-right hidden sm:block">
+                <p class="text-sm font-medium text-slate-300">Vincent</p>
+                <p class="text-xs text-slate-500">Premium Account</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white shadow-md shadow-indigo-500/10">
+                V
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 glass border-r border-darkborder/50 hidden md:flex flex-col p-4 justify-between">
+            <div class="space-y-6">
+                <!-- Nav List -->
+                <nav class="space-y-1.5">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/40 transition-all font-medium text-sm">
+                        <i class="fa-solid fa-chart-pie w-5 text-lg"></i> Dashboard
+                    </button>
+                    <button onclick="switchTab('transactions')" id="nav-transactions" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/40 transition-all font-medium text-sm">
+                        <i class="fa-solid fa-list-check w-5 text-lg"></i> Transactions
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="rounded-2xl bg-gradient-to-br from-slate-800/60 to-slate-900/40 p-4 border border-darkborder/30">
+                <h4 class="text-sm font-bold text-slate-300 mb-1">Status Summary</h4>
+                <p class="text-xs text-slate-400 mb-3 leading-relaxed">Ensure pending items are completed to keep budgets aligned.</p>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></div>
+                    <span id="sidebar-pending-txt" class="text-xs font-semibold text-slate-300">0 Pending items</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dynamic Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+            
+            <!-- Dashboard View -->
+            <div id="tab-dashboard-view" class="space-y-6">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Total Spend Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between shadow-xl relative overflow-hidden">
+                        <div class="space-y-1.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Spend</span>
+                            <h3 id="stat-total-spending" class="text-2xl font-extrabold tracking-tight">PHP 0.00</h3>
+                            <p class="text-xs text-slate-500">Excludes Savings & Cancelled</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-brandPurple">
+                            <i class="fa-solid fa-credit-card text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Total Savings Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between shadow-xl relative overflow-hidden">
+                        <div class="space-y-1.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Savings</span>
+                            <h3 id="stat-total-savings" class="text-2xl font-extrabold tracking-tight text-teal-400">PHP 0.00</h3>
+                            <p class="text-xs text-slate-500">Accumulated Assets</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400">
+                            <i class="fa-solid fa-piggy-bank text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Net Savings Rate Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between shadow-xl relative overflow-hidden">
+                        <div class="space-y-2 w-full pr-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Savings Rate</span>
+                            <h3 id="stat-savings-rate" class="text-2xl font-extrabold tracking-tight">0.0%</h3>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5 mt-1 overflow-hidden">
+                                <div id="stat-savings-bar" class="bg-gradient-to-r from-teal-400 to-emerald-500 h-1.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Pending Count Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between shadow-xl relative overflow-hidden">
+                        <div class="space-y-1.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pending Actions</span>
+                            <h3 id="stat-pending-count" class="text-2xl font-extrabold tracking-tight text-amber-400">0</h3>
+                            <p class="text-xs text-slate-500">Unsettled Invoices/Bills</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-clock-rotate-left text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Container Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Donut Chart -->
+                    <div class="glass p-5 rounded-2xl shadow-xl flex flex-col h-96 lg:col-span-1 border border-darkborder/30">
+                        <h3 class="text-base font-bold text-slate-300 mb-4"><i class="fa-solid fa-chart-pie mr-2 text-brandPurple"></i> Spending by Category</h3>
+                        <div class="flex-1 flex items-center justify-center relative min-h-0">
+                            <canvas id="categoryDonutChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Line Trend Chart -->
+                    <div class="glass p-5 rounded-2xl shadow-xl flex flex-col h-96 lg:col-span-2 border border-darkborder/30">
+                        <h3 class="text-base font-bold text-slate-300 mb-4"><i class="fa-solid fa-chart-area mr-2 text-brandTeal"></i> Monthly Cash Flow Trends</h3>
+                        <div class="flex-1 relative min-h-0">
+                            <canvas id="trendLineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Payment Methods Bar Chart -->
+                    <div class="glass p-5 rounded-2xl shadow-xl flex flex-col h-80 lg:col-span-1 border border-darkborder/30">
+                        <h3 class="text-base font-bold text-slate-300 mb-4"><i class="fa-solid fa-credit-card mr-2 text-indigo-400"></i> Payment Methods</h3>
+                        <div class="flex-1 relative min-h-0">
+                            <canvas id="paymentBarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Top Recent Activity Summary -->
+                    <div class="glass p-5 rounded-2xl shadow-xl flex flex-col h-80 lg:col-span-2 border border-darkborder/30 overflow-hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-bold text-slate-300"><i class="fa-solid fa-bolt mr-2 text-yellow-400"></i> Recent Expenses</h3>
+                            <button onclick="switchTab('transactions')" class="text-xs font-semibold text-brandTeal hover:underline">View All &rarr;</button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto pr-1">
+                            <div id="recent-expenses-list" class="divide-y divide-darkborder/50">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions View -->
+            <div id="tab-transactions-view" class="space-y-4 hidden">
+                <!-- Header Actions -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-200">Expense Transactions</h2>
+                        <p class="text-xs text-slate-400">Search, filter, edit, or delete transactions</p>
+                    </div>
+                    <button onclick="openCreateModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brandPurple to-indigo-600 hover:from-purple-600 hover:to-indigo-700 font-semibold text-sm text-white shadow-lg shadow-purple-900/10 transition-all">
+                        <i class="fa-solid fa-plus"></i> Add Transaction
+                    </button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="glass p-4 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 shadow-lg border border-darkborder/30">
+                    <!-- Search Input -->
+                    <div class="lg:col-span-2 relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="filter-search" oninput="applyFiltersDelayed()" placeholder="Search description, ID..." class="w-full bg-slate-900/60 border border-darkborder rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brandPurple focus:ring-1 focus:ring-brandPurple text-slate-200">
+                    </div>
+                    
+                    <!-- Category Dropdown -->
+                    <div>
+                        <select id="filter-category" onchange="applyFilters()" class="w-full bg-slate-900/60 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                            <option value="">All Categories</option>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <!-- Payment Method Dropdown -->
+                    <div>
+                        <select id="filter-payment" onchange="applyFilters()" class="w-full bg-slate-900/60 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                            <option value="">All Payments</option>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <!-- Status Dropdown -->
+                    <div>
+                        <select id="filter-status" onchange="applyFilters()" class="w-full bg-slate-900/60 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                            <option value="">All Statuses</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <!-- Date range or clear filters -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="clearFilters()" class="w-full border border-darkborder bg-slate-900/30 hover:bg-slate-800/40 text-slate-400 text-sm font-medium py-2.5 rounded-xl transition-all">
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Grid Card -->
+                <div class="glass rounded-2xl shadow-xl overflow-hidden border border-darkborder/30">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800/50 border-b border-darkborder/50 text-slate-400 text-xs uppercase tracking-wider font-semibold">
+                                    <th class="px-6 py-4">Transaction ID</th>
+                                    <th class="px-6 py-4">Date</th>
+                                    <th class="px-6 py-4">Category</th>
+                                    <th class="px-6 py-4">Description</th>
+                                    <th class="px-6 py-4 text-right">Amount (PHP)</th>
+                                    <th class="px-6 py-4">Payment Method</th>
+                                    <th class="px-6 py-4">Status</th>
+                                    <th class="px-6 py-4 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-rows" class="divide-y divide-darkborder/30 text-sm">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Table Pagination Footer -->
+                    <div class="px-6 py-4 flex items-center justify-between border-t border-darkborder/50 bg-slate-900/20 text-slate-400 text-xs">
+                        <span id="pagination-info">Showing 0 to 0 of 0 entries</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="pagination-prev" class="px-3 py-1.5 border border-darkborder rounded-lg bg-slate-900/40 hover:bg-slate-800/60 disabled:opacity-40 transition-all font-medium">&larr; Previous</button>
+                            <div id="pagination-pages" class="flex items-center gap-1">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <button id="pagination-next" class="px-3 py-1.5 border border-darkborder rounded-lg bg-slate-900/40 hover:bg-slate-800/60 disabled:opacity-40 transition-all font-medium">Next &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit Transaction Modal -->
+    <div id="txn-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="glass max-w-lg w-full m-4 rounded-2xl shadow-2xl border border-white/10 overflow-hidden transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-darkborder flex items-center justify-between bg-slate-900/30">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-100">Add Transaction</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Modal Body -->
+            <form id="txn-form" onsubmit="submitForm(event)" class="p-6 space-y-4">
+                <input type="hidden" id="txn-id-field">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Date input -->
+                    <div>
+                        <label for="txn-date" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Date</label>
+                        <input type="date" id="txn-date" required class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-200">
+                    </div>
+                    
+                    <!-- Amount input -->
+                    <div>
+                        <label for="txn-amount" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Amount (PHP)</label>
+                        <input type="number" step="0.01" id="txn-amount" min="0" required placeholder="0.00" class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-200">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Category Selection -->
+                    <div>
+                        <label for="txn-category" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Category</label>
+                        <select id="txn-category" required class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div>
+                        <label for="txn-payment" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Payment Method</label>
+                        <select id="txn-payment" required class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label for="txn-desc" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Description</label>
+                    <input type="text" id="txn-desc" required placeholder="e.g. Electricity bill, Grocery shopping" class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-200">
+                </div>
+
+                <!-- Status Selection -->
+                <div>
+                    <label for="txn-status" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Status</label>
+                    <select id="txn-status" required class="w-full bg-slate-900 border border-darkborder rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brandPurple text-slate-300">
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <!-- Footer buttons -->
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-darkborder/50">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 border border-darkborder hover:bg-slate-800/40 text-slate-300 font-semibold text-sm rounded-xl transition-all">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-brandPurple to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-semibold text-sm rounded-xl shadow-lg shadow-purple-900/20 transition-all">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="glass max-w-sm w-full m-4 rounded-2xl shadow-2xl border border-red-500/10 overflow-hidden transform scale-95 transition-transform duration-300 p-6 space-y-4">
+            <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="text-center space-y-1">
+                <h4 id="confirm-title" class="text-lg font-bold text-slate-100">Are you sure?</h4>
+                <p id="confirm-desc" class="text-xs text-slate-400 leading-relaxed">This action cannot be undone.</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 border border-darkborder hover:bg-slate-800/40 text-slate-300 font-semibold text-xs rounded-lg transition-all">Cancel</button>
+                <button id="confirm-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-lg transition-all">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        let currentTab = 'dashboard';
+        let currentPage = 1;
+        let categories = [];
+        let payments = [];
+        let chartInstances = {};
+        let filterTimeout = null;
+
+        // On Load
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('dashboard');
+            loadMetadata();
+            loadAllDashboardData();
+        });
+
+        // Tab Navigation
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // UI Toggle
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-brandPurple/10', 'text-brandPurple', 'border-l-4', 'border-brandPurple');
+                btn.classList.add('text-slate-300');
+            });
+            document.getElementById(`nav-${tab}`).classList.add('bg-brandPurple/10', 'text-brandPurple', 'border-l-4', 'border-brandPurple');
+            document.getElementById(`nav-${tab}`).classList.remove('text-slate-300');
+            
+            if (tab === 'dashboard') {
+                document.getElementById('tab-dashboard-view').classList.remove('hidden');
+                document.getElementById('tab-transactions-view').classList.add('hidden');
+                loadAllDashboardData();
+            } else {
+                document.getElementById('tab-dashboard-view').classList.add('hidden');
+                document.getElementById('tab-transactions-view').classList.remove('hidden');
+                loadTransactions(1);
+            }
+        }
+
+        // Fetch Metadata (Dropdown options)
+        function loadMetadata() {
+            fetch('/api/metadata')
+                .then(res => res.json())
+                .then(data => {
+                    categories = data.categories.map(c => c.name);
+                    payments = data.payment_methods.map(p => p.name);
+                    
+                    // Populate Filters
+                    const catFilter = document.getElementById('filter-category');
+                    const pmFilter = document.getElementById('filter-payment');
+                    catFilter.innerHTML = '<option value="">All Categories</option>';
+                    pmFilter.innerHTML = '<option value="">All Payments</option>';
+                    
+                    categories.forEach(c => catFilter.innerHTML += `<option value="${c}">${c}</option>`);
+                    payments.forEach(p => pmFilter.innerHTML += `<option value="${p}">${p}</option>`);
+                    
+                    // Populate Modal Form Selects
+                    const catModalSelect = document.getElementById('txn-category');
+                    const pmModalSelect = document.getElementById('txn-payment');
+                    catModalSelect.innerHTML = '';
+                    pmModalSelect.innerHTML = '';
+                    
+                    categories.forEach(c => catModalSelect.innerHTML += `<option value="${c}">${c}</option>`);
+                    payments.forEach(p => pmModalSelect.innerHTML += `<option value="${p}">${p}</option>`);
+                });
+        }
+
+        // Fetch Stat widgets
+        function loadStats() {
+            fetch('/api/stats')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('stat-total-spending').innerText = `PHP ${data.total_spending.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                    document.getElementById('stat-total-savings').innerText = `PHP ${data.total_savings.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                    document.getElementById('stat-pending-count').innerText = data.pending_count;
+                    document.getElementById('sidebar-pending-txt').innerText = `${data.pending_count} Pending items`;
+                    
+                    // Calculate savings rate
+                    const totalFlow = data.total_spending + data.total_savings;
+                    const rate = totalFlow > 0 ? (data.total_savings / totalFlow) * 100 : 0.0;
+                    document.getElementById('stat-savings-rate').innerText = `${rate.toFixed(1)}%`;
+                    document.getElementById('stat-savings-bar').style.width = `${Math.min(rate, 100)}%`;
+                });
+        }
+
+        // Fetch Recent Transactions
+        function loadRecentExpenses() {
+            fetch('/api/expenses?limit=5')
+                .then(res => res.json())
+                .then(data => {
+                    const listContainer = document.getElementById('recent-expenses-list');
+                    listContainer.innerHTML = '';
+                    
+                    if (data.expenses.length === 0) {
+                        listContainer.innerHTML = '<div class="py-4 text-slate-500 text-center text-xs">No recent transactions found</div>';
+                        return;
+                    }
+                    
+                    data.expenses.forEach(e => {
+                        let statusColor = 'text-slate-400 bg-slate-500/10';
+                        if (e.status === 'Paid') statusColor = 'text-teal-400 bg-teal-500/10';
+                        else if (e.status === 'Pending') statusColor = 'text-amber-400 bg-amber-500/10';
+                        else if (e.status === 'Cancelled') statusColor = 'text-red-400 bg-red-500/10';
+
+                        let categoryIcon = 'fa-tag';
+                        if (e.category === 'Transportation') categoryIcon = 'fa-bus';
+                        else if (e.category === 'Food & Dining') categoryIcon = 'fa-bowl-food';
+                        else if (e.category === 'Rent') categoryIcon = 'fa-house';
+                        else if (e.category === 'Utilities') categoryIcon = 'fa-bolt';
+                        else if (e.category === 'Entertainment') categoryIcon = 'fa-gamepad';
+                        else if (e.category === 'Savings') categoryIcon = 'fa-piggy-bank';
+                        else if (e.category === 'Education') categoryIcon = 'fa-graduation-cap';
+                        else if (e.category === 'Healthcare') categoryIcon = 'fa-hand-holding-medical';
+                        else if (e.category === 'Subscriptions') categoryIcon = 'fa-tv';
+                        else if (e.category === 'Shopping') categoryIcon = 'fa-bag-shopping';
+
+                        listContainer.innerHTML += `
+                            <div class="flex items-center justify-between py-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400">
+                                        <i class="fa-solid ${categoryIcon} text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-slate-200">${e.description}</h4>
+                                        <div class="flex items-center gap-2 mt-0.5 text-xs text-slate-400">
+                                            <span>${e.transaction_id}</span>
+                                            <span>&bull;</span>
+                                            <span>${formatDateString(e.date)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-bold text-slate-200">PHP ${e.amount_php.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                                    <div class="mt-1 flex justify-end">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase ${statusColor}">${e.status}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        // Load Charts
+        function loadCharts() {
+            fetch('/api/charts')
+                .then(res => res.json())
+                .then(data => {
+                    renderCategoryChart(data.categories);
+                    renderTrendChart(data.trends);
+                    renderPaymentChart(data.payments);
+                });
+        }
+
+        function loadAllDashboardData() {
+            loadStats();
+            loadRecentExpenses();
+            loadCharts();
+        }
+
+        // Helper: Format YYYY-MM-DD to Month DD, YYYY
+        function formatDateString(dateStr) {
+            if (!dateStr) return '';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Render Category Donut
+        function renderCategoryChart(catData) {
+            // Destructure data
+            const labels = catData.map(c => c.name);
+            const values = catData.map(c => c.amount);
+            
+            const ctx = document.getElementById('categoryDonutChart').getContext('2d');
+            if (chartInstances.category) {
+                chartInstances.category.destroy();
+            }
+            
+            // Curated harmonious colors matching modern palette
+            const colors = [
+                '#8B5CF6', '#14B8A6', '#EC4899', '#3B82F6', '#F59E0B', 
+                '#10B981', '#6366F1', '#EF4444', '#06B6D4', '#84CC16', '#64748B'
+            ];
+            
+            chartInstances.category = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderColor: '#1E293B',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#94A3B8',
+                                font: { size: 10, family: 'Outfit' },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return ` PHP ${value.toLocaleString('en-US')} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        // Render Trend Chart
+        function renderTrendChart(trendData) {
+            const labels = trendData.map(t => t.month);
+            const spends = trendData.map(t => t.spend);
+            const saves = trendData.map(t => t.save);
+            
+            const ctx = document.getElementById('trendLineChart').getContext('2d');
+            if (chartInstances.trend) {
+                chartInstances.trend.destroy();
+            }
+            
+            // Create gradients for fills
+            const spendGrad = ctx.createLinearGradient(0, 0, 0, 300);
+            spendGrad.addColorStop(0, 'rgba(139, 92, 246, 0.35)');
+            spendGrad.addColorStop(1, 'rgba(139, 92, 246, 0.00)');
+            
+            const saveGrad = ctx.createLinearGradient(0, 0, 0, 300);
+            saveGrad.addColorStop(0, 'rgba(20, 184, 166, 0.35)');
+            saveGrad.addColorStop(1, 'rgba(20, 184, 166, 0.00)');
+
+            chartInstances.trend = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Spending',
+                            data: spends,
+                            borderColor: '#8B5CF6',
+                            borderWidth: 3,
+                            backgroundColor: spendGrad,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#8B5CF6',
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Savings',
+                            data: saves,
+                            borderColor: '#14B8A6',
+                            borderWidth: 3,
+                            backgroundColor: saveGrad,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#14B8A6',
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#64748B', font: { family: 'Outfit' } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                            ticks: { 
+                                color: '#64748B', 
+                                font: { family: 'Outfit' },
+                                callback: value => 'PHP ' + value.toLocaleString('en-US', {maximumFractionDigits: 0})
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#94A3B8',
+                                font: { family: 'Outfit', weight: 'bold' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Payment Bar Chart
+        function renderPaymentChart(pmData) {
+            const labels = pmData.map(p => p.name);
+            const values = pmData.map(p => p.amount);
+            
+            const ctx = document.getElementById('paymentBarChart').getContext('2d');
+            if (chartInstances.payment) {
+                chartInstances.payment.destroy();
+            }
+            
+            chartInstances.payment = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total PHP',
+                        data: values,
+                        backgroundColor: '#3B82F6',
+                        borderRadius: 6,
+                        barThickness: 12
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(51, 65, 85, 0.2)' },
+                            ticks: { color: '#64748B', font: { size: 9, family: 'Outfit' } }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#94A3B8', font: { size: 9, family: 'Outfit' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Fetch and render Table list
+        function loadTransactions(page = 1) {
+            currentPage = page;
+            const search = document.getElementById('filter-search').value;
+            const category = document.getElementById('filter-category').value;
+            const payment = document.getElementById('filter-payment').value;
+            const status = document.getElementById('filter-status').value;
+            
+            let url = `/api/expenses?page=${page}&limit=12`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+            if (category) url += `&category=${encodeURIComponent(category)}`;
+            if (payment) url += `&payment_method=${encodeURIComponent(payment)}`;
+            if (status) url += `&status=${encodeURIComponent(status)}`;
+            
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('transaction-rows');
+                    tbody.innerHTML = '';
+                    
+                    if (data.expenses.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="8" class="px-6 py-12 text-center text-slate-500 font-medium bg-slate-900/10">
+                                    <i class="fa-solid fa-circle-info mr-2"></i> No transactions found matching criteria.
+                                </td>
+                            </tr>
+                        `;
+                        updatePagination(0, page, 1);
+                        return;
+                    }
+                    
+                    data.expenses.forEach(e => {
+                        let statusColor = 'text-slate-400 bg-slate-500/10';
+                        let quickBtnHtml = '';
+                        if (e.status === 'Paid') {
+                            statusColor = 'text-teal-400 bg-teal-500/10';
+                            quickBtnHtml = `<button onclick="quickUpdate('${e.id}', 'Pending')" title="Mark as Pending" class="w-8 h-8 rounded-lg flex items-center justify-center border border-amber-500/20 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 transition-all"><i class="fa-solid fa-clock-rotate-left text-xs"></i></button>`;
+                        } else if (e.status === 'Pending') {
+                            statusColor = 'text-amber-400 bg-amber-500/10';
+                            quickBtnHtml = `<button onclick="quickUpdate('${e.id}', 'Paid')" title="Mark as Paid" class="w-8 h-8 rounded-lg flex items-center justify-center border border-teal-500/20 bg-teal-500/10 hover:bg-teal-500/20 text-teal-400 transition-all"><i class="fa-solid fa-check text-xs"></i></button>`;
+                        } else if (e.status === 'Cancelled') {
+                            statusColor = 'text-red-400 bg-red-500/10';
+                        }
+                        
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-800/20 transition-all">
+                                <td class="px-6 py-4 font-mono text-xs text-slate-300 font-semibold">${e.transaction_id}</td>
+                                <td class="px-6 py-4 text-slate-300">${formatDateString(e.date)}</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-slate-800 text-slate-300 text-xs font-semibold rounded-lg">${e.category}</span></td>
+                                <td class="px-6 py-4 text-slate-200 font-medium">${e.description}</td>
+                                <td class="px-6 py-4 text-right font-bold text-slate-200">PHP ${e.amount_php.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                                <td class="px-6 py-4 text-slate-300">${e.payment_method}</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${statusColor}">${e.status}</span></td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        ${quickBtnHtml}
+                                        <button onclick="openEditModal(${JSON.stringify(e).replace(/"/g, '&quot;')})" title="Edit" class="w-8 h-8 rounded-lg flex items-center justify-center border border-darkborder hover:bg-slate-800 text-slate-300 transition-all"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                        <button onclick="confirmDelete('${e.id}')" title="Delete" class="w-8 h-8 rounded-lg flex items-center justify-center border border-red-500/20 bg-red-500/5 hover:bg-red-500/20 text-red-400 transition-all"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    updatePagination(data.total, data.page, data.pages);
+                });
+        }
+
+        // Pagination UI update
+        function updatePagination(total, page, totalPages) {
+            const startEntry = total === 0 ? 0 : (page - 1) * 12 + 1;
+            const endEntry = Math.min(page * 12, total);
+            document.getElementById('pagination-info').innerText = `Showing ${startEntry} to ${endEntry} of ${total} entries`;
+            
+            // Buttons status
+            const prevBtn = document.getElementById('pagination-prev');
+            const nextBtn = document.getElementById('pagination-next');
+            prevBtn.disabled = page === 1;
+            nextBtn.disabled = page === totalPages;
+            
+            prevBtn.onclick = () => loadTransactions(page - 1);
+            nextBtn.onclick = () => loadTransactions(page + 1);
+            
+            // Render numbered page links
+            const pagesContainer = document.getElementById('pagination-pages');
+            pagesContainer.innerHTML = '';
+            
+            let startPage = Math.max(1, page - 2);
+            let endPage = Math.min(totalPages, page + 2);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const isActive = i === page;
+                const activeClasses = 'bg-brandPurple border-brandPurple text-white';
+                const inactiveClasses = 'border-darkborder bg-slate-900/40 hover:bg-slate-800 text-slate-400';
+                
+                pagesContainer.innerHTML += `
+                    <button onclick="loadTransactions(${i})" class="w-8 h-8 rounded-lg border flex items-center justify-center font-semibold transition-all ${isActive ? activeClasses : inactiveClasses}">
+                        ${i}
+                    </button>
+                `;
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            loadTransactions(1);
+        }
+
+        function applyFiltersDelayed() {
+            clearTimeout(filterTimeout);
+            filterTimeout = setTimeout(() => {
+                applyFilters();
+            }, 300);
+        }
+
+        function clearFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-category').value = '';
+            document.getElementById('filter-payment').value = '';
+            document.getElementById('filter-status').value = '';
+            applyFilters();
+        }
+
+        // Quick Update Status
+        function quickUpdate(id, newStatus) {
+            fetch(`/api/expenses/${id}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(res => res.json())
+            .then(data => {
+                loadTransactions(currentPage);
+                loadStats(); // Refresh sidebar / stats
+            });
+        }
+
+        // Modal Controls
+        function openCreateModal() {
+            document.getElementById('modal-title').innerText = 'Add Transaction';
+            document.getElementById('txn-id-field').value = '';
+            document.getElementById('txn-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('txn-amount').value = '';
+            document.getElementById('txn-category').value = categories[0] || '';
+            document.getElementById('txn-payment').value = payments[0] || '';
+            document.getElementById('txn-desc').value = '';
+            document.getElementById('txn-status').value = 'Paid';
+            
+            showModal();
+        }
+
+        function openEditModal(e) {
+            document.getElementById('modal-title').innerText = `Edit Transaction (${e.transaction_id})`;
+            document.getElementById('txn-id-field').value = e.id;
+            document.getElementById('txn-date').value = e.date;
+            document.getElementById('txn-amount').value = e.amount_php;
+            document.getElementById('txn-category').value = e.category;
+            document.getElementById('txn-payment').value = e.payment_method;
+            document.getElementById('txn-desc').value = e.description;
+            document.getElementById('txn-status').value = e.status;
+            
+            showModal();
+        }
+
+        function showModal() {
+            const m = document.getElementById('txn-modal');
+            m.classList.remove('hidden');
+            setTimeout(() => {
+                m.classList.remove('opacity-0');
+                m.querySelector('.scale-95').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            const m = document.getElementById('txn-modal');
+            m.classList.add('opacity-0');
+            m.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                m.classList.add('hidden');
+            }, 300);
+        }
+
+        // Submit Add/Edit Form
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('txn-id-field').value;
+            const date = document.getElementById('txn-date').value;
+            const amount_php = parseFloat(document.getElementById('txn-amount').value);
+            const category = document.getElementById('txn-category').value;
+            const payment_method = document.getElementById('txn-payment').value;
+            const description = document.getElementById('txn-desc').value;
+            const status = document.getElementById('txn-status').value;
+            
+            const body = { date, amount_php, category, payment_method, description, status };
+            
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/expenses/${id}` : '/api/expenses';
+            
+            fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeModal();
+                if (currentTab === 'dashboard') {
+                    loadAllDashboardData();
+                } else {
+                    loadTransactions(currentPage);
+                }
+            });
+        }
+
+        // Confirm Action Modals
+        let activeConfirmAction = null;
+        
+        function confirmDelete(id) {
+            document.getElementById('confirm-title').innerText = 'Delete Transaction';
+            document.getElementById('confirm-desc').innerText = 'Are you sure you want to delete this expense? This action is permanent and cannot be undone.';
+            
+            activeConfirmAction = () => {
+                fetch(`/api/expenses/${id}`, { method: 'DELETE' })
+                    .then(res => res.json())
+                    .then(() => {
+                        closeConfirmModal();
+                        loadTransactions(currentPage);
+                    });
+            };
+            
+            showConfirmModal();
+        }
+
+        function confirmReset() {
+            document.getElementById('confirm-title').innerText = 'Reset Database';
+            document.getElementById('confirm-desc').innerText = 'WARNING: This will clear the entire SQLite database and re-import all data from the default CSV file. All your additions and edits will be lost.';
+            
+            activeConfirmAction = () => {
+                closeConfirmModal();
+                // Show loading indicator
+                const resetBtn = document.querySelector('button[onclick="confirmReset()"]');
+                const origHtml = resetBtn.innerHTML;
+                resetBtn.disabled = true;
+                resetBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Resetting...';
+                
+                fetch('/api/reset', { method: 'POST' })
+                    .then(res => res.json())
+                    .then(() => {
+                        resetBtn.disabled = false;
+                        resetBtn.innerHTML = origHtml;
+                        if (currentTab === 'dashboard') {
+                            loadAllDashboardData();
+                        } else {
+                            loadTransactions(1);
+                        }
+                        loadMetadata();
+                    });
+            };
+            
+            showConfirmModal();
+        }
+
+        function showConfirmModal() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden');
+            setTimeout(() => {
+                m.classList.remove('opacity-0');
+                m.querySelector('.scale-95').classList.remove('scale-95');
+            }, 10);
+            
+            document.getElementById('confirm-btn').onclick = activeConfirmAction;
+        }
+
+        function closeConfirmModal() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('opacity-0');
+            m.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                m.classList.add('hidden');
+            }, 300);
+            activeConfirmAction = null;
+        }
+    </script>
+</body>
+</html>

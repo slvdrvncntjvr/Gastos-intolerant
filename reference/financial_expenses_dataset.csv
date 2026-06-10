@@ -1,0 +1,606 @@
+transaction_id,date,category,amount_php,payment_method,description,status
+TXN-0001,"August 27, 2024",Savings,,Credit Card,Jeepney fare,Pending
+TXN-0002,"August 14, 2023",Food & Dining,496.1,,,Unknown
+TXN-0003,09-08-2023,Healthcare,-8847.2,Bank Transfer,Steam game,Cancelled
+TXN-0004,2024-01-23,transport,1551.11,GCash,Books,Pending
+TXN-0005,11/08/2024,transport,8289.57,,SM Supermarket,Paid
+TXN-0006,15-01-2024,Utilities,11600.56,CASH,Eye checkup,Cancelled
+TXN-0007,"June 17, 2023",Rent,3158.42,Credit Card,,paid
+TXN-0008,"November 20, 2023",Education,5704.24,GCash,PLDT fiber,Paid
+TXN-0009,27-05-2023,food and dining,4030.76,CASH,Lazada,
+TXN-0010,22/05/2023,utilities ,2111.66,gcash,Eye checkup,paid
+TXN-0011,"January 30, 2024",Healthcare,11341.62,gcash,,Pending
+TXN-0012,18-10-2024,Food & Dining,7031.39,Cash,,PAID
+TXN-0013,02-10-2024,Savings,6532.78,Credit Card,Transfer to savings,Pending
+TXN-0014,2024-05-15,Healthcare,7624.79,credit card,Jollibee,pending
+TXN-0015,2024-05-12,Education,5457.45,maya,Angkas ride,Pending
+TXN-0016,07/06/2024,Healthcare,7999.94,maya,SM Department Store,paid
+TXN-0017,2023-12-13,Subscriptions,5996.9,Debit Card,PLDT fiber,Pending
+TXN-0018,06/10/2024,Transportation,3467.12,GCash,Watsons vitamins,Pending
+TXN-0019,2023-04-07,Groceries,7291.51,CASH,Uniqlo,paid
+TXN-0020,17-02-2024,Transportation,5327.38,BDO Online,Jeepney fare,Paid
+TXN-0021,"March 19, 2023",Entertainment,1656.85,Maya,Books,paid
+TXN-0022,"May 12, 2024",Food & Dining,12842.38,Debit Card,Monthly rent,Unknown
+TXN-0023,14/12/2024,RENT,6027.58,CASH,Cinema ticket,Unknown
+TXN-0024,2023-02-28,Transportation,7310.34,credit card,7-Eleven,pending
+TXN-0025,11/22/2024,Subscriptions,7552.7,Credit Card,SM Supermarket,Pending
+TXN-0026,09/25/2023,Transportation,14125.11,gcash,expense,pending
+TXN-0027,28/09/2024,Others,4726.47,Cash,Jollibee,
+TXN-0028,"June 11, 2023",transport,1117.45,Debit Card,Eye checkup,PAID
+TXN-0029,18-05-2023,,10559.03,credit card,Videoke night,Pending
+TXN-0030,2023-09-15,Shopping,1623.4,Debit Card,Spotify,
+TXN-0031,"July 18, 2024",Entertainment,-6365.17,Maya,Monthly rent,
+TXN-0032,03/16/2024,Entertainment,1695.87,Bank Transfer,expense,Cancelled
+TXN-0033,29/12/2023,Transportation,5482.48,Debit Card,Netflix subscription,Pending
+TXN-0034,03-07-2023,Education,6107.53,Credit Card,Uniqlo,Paid
+TXN-0035,"February 09, 2023",Education,6187.46,,Jeepney fare,Unknown
+TXN-0036,03-12-2023,Education,12252.47,BDO Online,Water bill,Unknown
+TXN-0037,29-04-2023,RENT,14504.0,credit card,Watsons vitamins,Paid
+TXN-0038,30/01/2024,utilities ,14438.76,Bank Transfer,SM Department Store,Pending
+TXN-0039,2024-11-10,Shopping,684.91,Cash,Watsons vitamins,pending
+TXN-0040,"March 06, 2024",RENT,4518.83,credit card,Grab Car,paid
+TXN-0041,"April 21, 2024",Food & Dining,13544.03,Debit Card,SM Department Store,pending
+TXN-0042,04/06/2023,Healthcare,3221.25,Maya,Transfer to savings,pending
+TXN-0043,29/02/2024,Education,-3385.12,maya,SM Supermarket,
+TXN-0044,30/06/2023,Food & Dining,10451.39,Cash,SM Department Store,paid
+TXN-0045,29/03/2024,Entertainment,8369.94,BDO Online,Emergency fund,pending
+TXN-0046,09/23/2023, Entertainment,13382.46,,Online course,
+TXN-0047,06-10-2023,Education,4174.12,Cash,Cinema ticket,paid
+TXN-0048,05/12/2023,Entertainment,8111.48,Cash,Uniqlo,Unknown
+TXN-0049,07-01-2023,Food & Dining,952.74,maya,Shopee haul,
+TXN-0050,"January 30, 2023",Education,5862.0,Maya,SM Department Store,
+TXN-0051,08/02/2024, Entertainment,10193.55,maya,,Paid
+TXN-0052,"August 05, 2023", Entertainment,425.99,Maya,Shopee haul,pending
+TXN-0053,2024-07-06,utilities ,11423.22,Cash,Online course,Paid
+TXN-0054,09/28/2024,Transportation,5262.41,Debit Card,Water bill,Paid
+TXN-0055,17-06-2023, Entertainment,7113.94,Bank Transfer,Monthly rent,Pending
+TXN-0056,08/29/2024,RENT,404.66,,Water bill,Pending
+TXN-0057,"June 29, 2024",Utilities,11591.76,maya,McDonald's,pending
+TXN-0058,"October 12, 2024",utilities ,-1052.97,Cash,SM Department Store,pending
+TXN-0059,22/03/2024,Savings,6543.6,credit card,Online course,
+TXN-0060,2023-12-11, Entertainment,12778.66,CASH,N/A,Unknown
+TXN-0061,06/13/2024,Savings,4888.71,maya,Steam game,Paid
+TXN-0062,06-04-2023,Groceries,10806.72,CASH,Tuition fee,Paid
+TXN-0063,"December 27, 2023",Groceries,10382.97,Bank Transfer,SM Department Store,pending
+TXN-0064,"August 10, 2023",Utilities,3786.03,,Electricity bill,paid
+TXN-0065,03-07-2023,Utilities,8852.01,Maya,PLDT fiber,pending
+TXN-0017,2023-12-13,Subscriptions,5996.9,Debit Card,PLDT fiber,Pending
+TXN-0067,10-08-2024,Entertainment,14614.94,CASH,Jeepney fare,Paid
+TXN-0068,17/03/2023,Groceries,6618.22,Cash,Lazada,
+TXN-0069,12/09/2024,Others,823.06,Debit Card,MRT/LRT,Unknown
+TXN-0070,05/08/2024, Entertainment,3400.79,maya,SM Department Store,PAID
+TXN-0071,27/06/2023,Shopping,14402.43,Cash,Monthly rent,paid
+TXN-0072,03/14/2023,,60.08,Maya,Cinema ticket,
+TXN-0073,09/30/2023,Shopping,11821.66,credit card,PLDT fiber,Cancelled
+TXN-0074,06/10/2023,Others,2505.52,CASH,Videoke night,Unknown
+TXN-0075,21/11/2024,food and dining,6577.63,GCash,Angkas ride,paid
+TXN-0076,10/12/2023,Transportation,330.77,Credit Card,Online course,
+TXN-0077,14-06-2023,Groceries,6549.56,Bank Transfer,Mercury Drug,Pending
+TXN-0078,"April 29, 2023",Transportation,7442.13,Bank Transfer,Spotify,pending
+TXN-0079,"September 29, 2024", Entertainment,,Debit Card,Emergency fund,pending
+TXN-0080,30/01/2023,Others,11404.66,,School supplies,Pending
+TXN-0081,10/25/2024,utilities ,-10652.55,Cash,Books,Pending
+TXN-0082,01/28/2024,Groceries,10754.72,Debit Card,Books,Cancelled
+TXN-0083,03-01-2023,Savings,7633.45,gcash,Watsons vitamins,PAID
+TXN-0084,19/07/2024,Entertainment,12565.39,CASH,Dentist visit,pending
+TXN-0085,"November 22, 2023",Education,13994.13,Debit Card,Uniqlo,Paid
+TXN-0086,"April 13, 2023",Entertainment,12174.91,GCash,Grab Car,pending
+TXN-0087,25-04-2024,Entertainment,,BDO Online,Bus fare,Pending
+TXN-0088,2024-09-24,RENT,10396.71,BDO Online,School supplies,Paid
+TXN-0089,20-06-2023,Rent,10272.31,Cash,Jeepney fare,
+TXN-0090,08/02/2024,transport,708.94,Debit Card,Emergency fund,Unknown
+TXN-0091,17-04-2024,Education,1202.95,maya,Bus fare,paid
+TXN-0092,20/12/2023,Others,10009.27,Credit Card,SM Supermarket,
+TXN-0093,"August 31, 2023",Others,14431.2,gcash,Online course,Pending
+TXN-0094,10/21/2023,RENT,8630.68,maya,7-Eleven,
+TXN-0095,2024-03-27,Entertainment,5297.77,BDO Online,McDonald's,PAID
+TXN-0096,27/06/2024,utilities ,10990.75,Credit Card,,pending
+TXN-0097,2024-04-24,Groceries,12460.48,Maya,Watsons vitamins,Pending
+TXN-0098,2024-02-09,RENT,14498.17,credit card,Eye checkup,Pending
+TXN-0099,11/22/2024,Savings,1871.36,BDO Online,Eye checkup,Pending
+TXN-0100,"October 26, 2024",Education,9300.81,BDO Online,Books,PAID
+TXN-0101,"February 02, 2024",Groceries,,Debit Card,,Cancelled
+TXN-0102,"September 22, 2024",Entertainment,14241.72,BDO Online,Jeepney fare,
+TXN-0103,11-07-2024, Entertainment,4210.51,Bank Transfer,Jeepney fare,pending
+TXN-0104,21-02-2023, Entertainment,4152.7,Debit Card,,Paid
+TXN-0105,2024-09-02,Shopping,1906.34,Debit Card,Watsons vitamins,Cancelled
+TXN-0106,01/02/2024,Healthcare,14760.74,GCash,Grab Car,Paid
+TXN-0107,04-04-2024,utilities ,256.4,,SM Supermarket,
+TXN-0108,2024-04-14,Transportation,1653.63,BDO Online,Emergency fund,PAID
+TXN-0109,26/11/2023,Groceries,7195.15,CASH,SM Supermarket,Pending
+TXN-0110,09/04/2024,food and dining,1910.35,maya,Emergency fund,PAID
+TXN-0111,"April 09, 2024",Shopping,1505.69,Debit Card,Uniqlo,pending
+TXN-0112,2023-04-04,transport,1444.39,BDO Online,Online course,Pending
+TXN-0113,2024-11-17,Transportation,1466.54,credit card,misc,pending
+TXN-0114,17/04/2023,Transportation,13106.64,maya,Videoke night,pending
+TXN-0115,08/10/2024,transport,2337.86,Bank Transfer,MRT/LRT,PAID
+TXN-0116,04-07-2023,Food & Dining,12680.42,BDO Online,Steam game,Paid
+TXN-0117,2024-10-10,Entertainment,-4648.59,gcash,SM Supermarket,Cancelled
+TXN-0118,02/23/2023,Healthcare,7966.63,,Mercury Drug,Pending
+TXN-0119,09/08/2023,utilities ,9275.22,CASH,Uniqlo,PAID
+TXN-0120,09/02/2024,Groceries,6460.11,Maya,McDonald's,paid
+TXN-0121,03/16/2024,Savings,3082.26,Cash,Jollibee,
+TXN-0122,"January 20, 2023",transport,7998.08,,McDonald's,Unknown
+TXN-0123,25/06/2023,utilities ,12934.41,gcash,Grab Food,pending
+TXN-0124,10-02-2024,Utilities,10350.36,maya,Lazada,Pending
+TXN-0125,10/22/2024,Utilities,3339.15,Debit Card,Dentist visit,pending
+TXN-0126,31/07/2024,Rent,2213.73,BDO Online,School supplies,
+TXN-0127,2024-03-26,food and dining,13863.83,BDO Online,Mercury Drug,Cancelled
+TXN-0128,2023-02-08,transport,9478.15,Maya,Books,
+TXN-0129,17/08/2024,Rent,4320.41,credit card,Shopee haul,
+TXN-0130,"March 05, 2023",Shopping,,CASH,Transfer to savings,Cancelled
+TXN-0131,25/03/2024,Subscriptions,13488.92,GCash,Netflix subscription,
+TXN-0132,08-10-2024,utilities ,2398.02,BDO Online,,Paid
+TXN-0133,"November 14, 2023",Entertainment,1435.7,maya,Bus fare,pending
+TXN-0134,"October 23, 2024",food and dining,10638.33,BDO Online,Emergency fund,Pending
+TXN-0135,05/21/2023,food and dining,293.09,CASH,Water bill,paid
+TXN-0136,06/07/2023,,12669.54,Bank Transfer,Grab Car,Unknown
+TXN-0137,17-09-2024, Entertainment,10398.83,Bank Transfer,Netflix subscription,
+TXN-0138,17-04-2024,Groceries,11761.33,Debit Card,Eye checkup,
+TXN-0139,"October 18, 2024",Shopping,7553.54,Credit Card,Spotify,Paid
+TXN-0140,06/09/2024,Utilities,8327.02,Credit Card,Steam game,
+TXN-0141,29-05-2024,transport,1393.87,gcash,7-Eleven,Unknown
+TXN-0142,2023-05-21,Utilities,-14917.99,BDO Online,Watsons vitamins,Cancelled
+TXN-0143,09/20/2023,Groceries,12449.83,GCash,Angkas ride,Paid
+TXN-0144,02/18/2023,Utilities,8241.09,Debit Card,Videoke night,Pending
+TXN-0145,28-05-2023,Groceries,11912.61,GCash,Transfer to savings,paid
+TXN-0146,"February 04, 2024",Rent,9229.85,Bank Transfer,SM Supermarket,Paid
+TXN-0147,18-08-2024,transport,5815.48,Bank Transfer,Netflix subscription,Pending
+TXN-0148,"March 06, 2023", Entertainment,5297.44,CASH,Electricity bill,Cancelled
+TXN-0052,"August 05, 2023", Entertainment,425.99,Maya,Shopee haul,pending
+TXN-0150,02/07/2023,Others,,credit card,Online course,PAID
+TXN-0151,"March 26, 2024",food and dining,,Bank Transfer,SM Department Store,Unknown
+TXN-0152,16/03/2024,Subscriptions,2818.52,Cash,SM Department Store,Pending
+TXN-0153,"June 20, 2023",food and dining,2723.24,Maya,Tuition fee,Unknown
+TXN-0154,08/01/2024,utilities ,654.48,GCash,SM Supermarket,Unknown
+TXN-0155,"January 06, 2024",,10197.57,Cash,Netflix subscription,pending
+TXN-0156,26-06-2024,transport,505.13,Cash,N/A,Cancelled
+TXN-0157,26-09-2023,Healthcare,9750.42,gcash,misc,Pending
+TXN-0158,"June 26, 2023",Groceries,3234.26,Credit Card,SM Supermarket,
+TXN-0159,11/04/2023,transport,12161.49,credit card,,PAID
+TXN-0160,2024-05-20,Subscriptions,13911.32,Debit Card,Grab Car,paid
+TXN-0161,"February 12, 2024",Entertainment,8592.72,Cash,SM Supermarket,PAID
+TXN-0162,12/05/2023,food and dining,11542.08,CASH,Books,pending
+TXN-0163,06/18/2023,Transportation,2745.81,credit card,Bus fare,PAID
+TXN-0164,09-05-2023,Others,10645.8,Maya,Water bill,PAID
+TXN-0165,2024-07-31,Entertainment,1419.56,maya,,pending
+TXN-0166,24/05/2024,Savings,,maya,Uniqlo,Paid
+TXN-0167,"March 26, 2024",RENT,14350.62,Cash,7-Eleven,Cancelled
+TXN-0168,15/01/2024,food and dining,3076.26,Bank Transfer,Lazada,Cancelled
+TXN-0169,"September 22, 2024",Education,4800.36,GCash,Cinema ticket,Unknown
+TXN-0170,25-05-2024,food and dining,12982.31,Credit Card,School supplies,
+TXN-0171,"October 16, 2023",Education,1368.94,Bank Transfer,7-Eleven,Paid
+TXN-0172,"January 10, 2024",Food & Dining,12645.89,gcash,Grab Car,PAID
+TXN-0173,30/09/2024,Others,6020.71,credit card,Tuition fee,PAID
+TXN-0174,08/09/2024,food and dining,14626.74,Bank Transfer,Bus fare,paid
+TXN-0175,12/09/2024,food and dining,,credit card,Books,Cancelled
+TXN-0176,26/12/2024,Others,13971.9,credit card,Transfer to savings,
+TXN-0177,29/09/2023,utilities ,12239.92,,Grab Food,
+TXN-0178,2024-08-09,RENT,10826.57,BDO Online,Netflix subscription,Paid
+TXN-0179,12/23/2024,Shopping,6626.76,maya,Online course,Paid
+TXN-0180,13-07-2024,RENT,8422.08,Credit Card,Books,pending
+TXN-0181,25-07-2024,Savings,13017.46,Debit Card,Netflix subscription,PAID
+TXN-0182,24/12/2023,Shopping,14594.2,CASH,Mercury Drug,
+TXN-0183,2023-10-25,RENT,11935.17,gcash,Dentist visit,Cancelled
+TXN-0184,29-07-2024,Savings,10717.84,Debit Card,Water bill,PAID
+TXN-0185,28-02-2024,Subscriptions,9242.84,Debit Card,7-Eleven,Pending
+TXN-0186,22-10-2023,Healthcare,-1526.16,CASH,Online course,paid
+TXN-0187,03/03/2024,Education,906.26,,McDonald's,Cancelled
+TXN-0188,02/11/2023,Healthcare,564.37,Maya,McDonald's,Paid
+TXN-0189,10/07/2023,Subscriptions,13928.25,Credit Card,Transfer to savings,
+TXN-0190,29/06/2023,,4973.65,Bank Transfer,Cinema ticket,paid
+TXN-0191,03-05-2024,Rent,13457.7,Cash,Electricity bill,Cancelled
+TXN-0192,25-09-2023,Savings,122.32,Maya,expense,Paid
+TXN-0193,16-10-2024,RENT,950.62,,Videoke night,Pending
+TXN-0194,19/12/2024, Entertainment,3328.32,maya,Eye checkup,Unknown
+TXN-0195,24-06-2024,Education,11365.11,maya,Angkas ride,
+TXN-0196,02/12/2023,Subscriptions,8471.25,credit card,Bus fare,Cancelled
+TXN-0197,"June 09, 2024",Subscriptions,10210.82,GCash,Books,Cancelled
+TXN-0198,"February 16, 2023",Food & Dining,884.9,GCash,Globe postpaid,Pending
+TXN-0199,02/23/2024,Rent,975.12,CASH,McDonald's,PAID
+TXN-0200,2024-01-20,utilities ,11492.1,gcash,Tuition fee,Unknown
+TXN-0201,2023-08-17,transport,9933.65,credit card,Lazada,Cancelled
+TXN-0202,12/21/2023,utilities ,14677.79,Debit Card,Netflix subscription,
+TXN-0203,2023-03-10,utilities ,14062.41,GCash,Netflix subscription,paid
+TXN-0204,07/06/2024,Education,6707.69,gcash,Tuition fee,paid
+TXN-0205,14/08/2024,Education,11645.43,,N/A,pending
+TXN-0206,24/07/2024,Subscriptions,12279.37,Maya,Steam game,Paid
+TXN-0207,"December 14, 2024",Groceries,13675.43,Bank Transfer,Shopee haul,pending
+TXN-0208,01/03/2023,Education,4512.33,Maya,Bus fare,
+TXN-0209,2024-01-15,Savings,6259.29,BDO Online,Angkas ride,
+TXN-0210,05/05/2024,Transportation,12444.51,Debit Card,expense,paid
+TXN-0211,13/12/2024,Shopping,-5007.81,Cash,Online course,paid
+TXN-0212,25-09-2023,Others,5961.55,credit card,Dentist visit,PAID
+TXN-0213,"November 17, 2023",Groceries,7469.21,Bank Transfer,Globe postpaid,pending
+TXN-0214,24/01/2024,utilities ,-12963.99,Debit Card,Watsons vitamins,paid
+TXN-0215,22-06-2023,Savings,7499.54,CASH,School supplies,
+TXN-0216,02/27/2024,Transportation,10810.3,Cash,7-Eleven,Paid
+TXN-0217,2023-01-17,Subscriptions,-3486.87,GCash,Online course,
+TXN-0218,2023-07-03,Savings,,Maya,Grab Food,Unknown
+TXN-0219,"January 18, 2024",Savings,7875.29,Maya,Lazada,Pending
+TXN-0220,"February 20, 2024",Rent,3663.25,BDO Online,McDonald's,Pending
+TXN-0221,2024-06-24,Rent,7150.56,gcash,Watsons vitamins,Pending
+TXN-0222,03-07-2023,Savings,13521.07,Cash,Steam game,Paid
+TXN-0054,09/28/2024,Transportation,5262.41,Debit Card,Water bill,Paid
+TXN-0224,24/11/2024,Rent,11288.77,maya,Netflix subscription,Unknown
+TXN-0225,03/23/2024,Rent,11339.03,Bank Transfer,7-Eleven,Pending
+TXN-0226,"April 06, 2024",RENT,5122.08,Bank Transfer,Grab Food,PAID
+TXN-0227,2023-03-17,RENT,8304.51,maya,Cinema ticket,paid
+TXN-0228,"November 12, 2023",RENT,5712.4,Cash,Angkas ride,Paid
+TXN-0229,2023-01-27, Entertainment,4061.1,credit card,Uniqlo,Pending
+TXN-0230,07/26/2024,,1414.1,gcash,Shopee haul,Pending
+TXN-0231,21-03-2024,Others,2560.35,Credit Card,SM Supermarket,Cancelled
+TXN-0232,2024-04-13,Education,7273.79,CASH,,paid
+TXN-0233,16/03/2024,RENT,121.38,Bank Transfer,Tuition fee,pending
+TXN-0234,"December 12, 2024",food and dining,4823.56,gcash,Mercury Drug,PAID
+TXN-0235,29/11/2024,RENT,11733.98,maya,Water bill,Cancelled
+TXN-0187,03/03/2024,Education,906.26,,McDonald's,Cancelled
+TXN-0237,10-10-2024,Rent,10631.34,gcash,School supplies,Cancelled
+TXN-0238,01/07/2024,Rent,9886.77,maya,Online course,Unknown
+TXN-0239,04/22/2023,transport,13047.11,credit card,,Pending
+TXN-0240,2023-01-11,RENT,5338.03,Bank Transfer,SM Department Store,Pending
+TXN-0241,2023-12-20,Education,7669.93,gcash,Books,Cancelled
+TXN-0242,"June 17, 2024",Entertainment,4445.57,Bank Transfer,Books,paid
+TXN-0243,2023-12-18,Rent,1482.39,,MRT/LRT,Paid
+TXN-0244,04/18/2024,Healthcare,2482.02,Bank Transfer,misc,Unknown
+TXN-0245,"August 29, 2024",,9453.81,maya,Water bill,
+TXN-0246,11/30/2023,Rent,10576.94,credit card,Electricity bill,pending
+TXN-0247,23-12-2023,food and dining,3950.05,maya,Lazada,Pending
+TXN-0248,2023-11-17,Others,9268.09,maya,Angkas ride,Cancelled
+TXN-0249,03/09/2024,RENT,1771.89,Credit Card,N/A,Unknown
+TXN-0250,11-07-2023,Healthcare,8069.94,CASH,Cinema ticket,Cancelled
+TXN-0251,"February 23, 2024",Groceries,9298.76,gcash,misc,
+TXN-0252,10/09/2023,Food & Dining,12601.58,Debit Card,Cinema ticket,Paid
+TXN-0253,02/10/2023,Groceries,2539.77,Cash,N/A,Pending
+TXN-0254,2023-11-01, Entertainment,5515.59,gcash,Jeepney fare,paid
+TXN-0255,28/12/2024,Utilities,5241.68,Debit Card,Globe postpaid,pending
+TXN-0256,03/09/2024,Shopping,2506.4,maya,Dentist visit,PAID
+TXN-0257,2024-02-26,Subscriptions,14685.42,BDO Online,Jeepney fare,Cancelled
+TXN-0258,05/16/2024,Education,13008.37,Bank Transfer,Netflix subscription,Unknown
+TXN-0259,"April 10, 2024",Rent,4045.38,,Steam game,pending
+TXN-0260,"July 01, 2024", Entertainment,57.05,,Dentist visit,Pending
+TXN-0261,2023-12-18,Others,6456.05,maya,Grab Car,
+TXN-0262,12/06/2024,Healthcare,-9400.17,GCash,SM Department Store,paid
+TXN-0263,11/11/2024,Rent,4541.95,Maya,Angkas ride,pending
+TXN-0264,"August 07, 2023",utilities ,9391.55,,Jeepney fare,Paid
+TXN-0265,2024-05-04,Food & Dining,8913.32,Cash,SM Department Store,Cancelled
+TXN-0266,10/18/2024,transport,1358.18,Credit Card,Shopee haul,Cancelled
+TXN-0267,"September 22, 2024",transport,8458.1,BDO Online,Bus fare,Unknown
+TXN-0268,11-09-2023,RENT,1318.59,gcash,Mercury Drug,Cancelled
+TXN-0269,30/07/2023,Others,3737.54,,Grab Food,PAID
+TXN-0270,15/10/2024,Education,2845.92,Cash,Netflix subscription,
+TXN-0271,10/01/2024,transport,,Credit Card,Shopee haul,Unknown
+TXN-0272,2023-02-10,Food & Dining,11445.63,GCash,Spotify,paid
+TXN-0273,2023-10-12,utilities ,5981.67,gcash,Angkas ride,Cancelled
+TXN-0274,"December 16, 2024",food and dining,7679.34,BDO Online,SM Supermarket,PAID
+TXN-0275,11/13/2023,utilities ,12700.09,maya,,Paid
+TXN-0276,01/16/2024,transport,10624.35,,Spotify,Cancelled
+TXN-0277,27/09/2023,Food & Dining,13104.43,gcash,Steam game,Pending
+TXN-0278,22/08/2023,Healthcare,7452.29,Maya,Jeepney fare,Pending
+TXN-0007,"June 17, 2023",Rent,3158.42,Credit Card,,paid
+TXN-0280,11/26/2023,Transportation,7087.03,,Uniqlo,paid
+TXN-0281,17/08/2023,transport,10809.91,BDO Online,7-Eleven,Cancelled
+TXN-0282,"July 20, 2024",Others,14312.11,Maya,Mercury Drug,Pending
+TXN-0103,11-07-2024, Entertainment,4210.51,Bank Transfer,Jeepney fare,pending
+TXN-0284,2023-06-04,transport,11771.92,CASH,Water bill,paid
+TXN-0285,04/17/2023,Food & Dining,378.18,GCash,Shopee haul,PAID
+TXN-0286,"June 16, 2024",Entertainment,3587.75,Cash,McDonald's,paid
+TXN-0287,29/08/2024,Utilities,5599.93,BDO Online,Lazada,Pending
+TXN-0288,08-04-2024,food and dining,9943.41,gcash,Mercury Drug,pending
+TXN-0289,"November 18, 2023",Utilities,14154.45,Credit Card,Tuition fee,
+TXN-0290,03-12-2024, Entertainment,5387.15,Cash,Angkas ride,Cancelled
+TXN-0291,10/02/2024,food and dining,,,Netflix subscription,pending
+TXN-0292,"April 07, 2023",RENT,4496.63,credit card,misc,paid
+TXN-0293,19/08/2024,Education,11911.27,gcash,Eye checkup,Pending
+TXN-0294,05-04-2023,Rent,,BDO Online,Tuition fee,Cancelled
+TXN-0295,"January 27, 2024",utilities ,14135.36,gcash,School supplies,Paid
+TXN-0296,"May 25, 2024",,3236.45,maya,Netflix subscription,PAID
+TXN-0297,27-01-2024,utilities ,7195.88,credit card,Netflix subscription,Paid
+TXN-0298,09/03/2024,food and dining,11725.9,Credit Card,Grab Food,pending
+TXN-0144,02/18/2023,Utilities,8241.09,Debit Card,Videoke night,Pending
+TXN-0300,30/09/2023,Education,14873.14,Cash,Netflix subscription,paid
+TXN-0301,06/30/2023,Education,13760.55,gcash,Dentist visit,Cancelled
+TXN-0302,07/30/2024,Food & Dining,12097.03,Bank Transfer,N/A,Cancelled
+TXN-0303,09/08/2024,Healthcare,12159.81,Cash,7-Eleven,paid
+TXN-0245,"August 29, 2024",,9453.81,maya,Water bill,
+TXN-0104,21-02-2023, Entertainment,4152.7,Debit Card,,Paid
+TXN-0306,24/04/2023,food and dining,5124.57,Credit Card,expense,Cancelled
+TXN-0307,05/20/2023,RENT,14409.17,Bank Transfer,Videoke night,pending
+TXN-0308,12/11/2024,food and dining,6564.29,credit card,Dentist visit,paid
+TXN-0309,2024-08-04,Healthcare,5688.19,,N/A,Unknown
+TXN-0310,01-09-2023,Utilities,4786.89,Credit Card,Watsons vitamins,Pending
+TXN-0311,2024-12-10,food and dining,2534.95,Maya,Globe postpaid,paid
+TXN-0312,23-01-2024, Entertainment,11809.56,Credit Card,Uniqlo,
+TXN-0313,21-01-2023,Education,1539.4,Cash,McDonald's,PAID
+TXN-0314,31/08/2024,Healthcare,1588.78,credit card,Angkas ride,pending
+TXN-0315,"July 14, 2023",utilities ,10573.48,Cash,Watsons vitamins,paid
+TXN-0316,08/08/2024,Others,10836.13,Cash,7-Eleven,Unknown
+TXN-0317,2023-07-24,Others,2320.78,BDO Online,,
+TXN-0088,2024-09-24,RENT,10396.71,BDO Online,School supplies,Paid
+TXN-0319,19/10/2024,RENT,14656.32,BDO Online,Spotify,Pending
+TXN-0320,03/10/2023,Transportation,5577.89,CASH,Spotify,paid
+TXN-0321,2024-07-20,transport,11288.48,gcash,expense,paid
+TXN-0322,"March 22, 2023",Groceries,12279.71,Debit Card,Online course,PAID
+TXN-0323,08/05/2023,Entertainment,10720.3,CASH,Electricity bill,Cancelled
+TXN-0324,"March 31, 2023",Entertainment,6362.16,Maya,Mercury Drug,Pending
+TXN-0325,"April 26, 2023",Food & Dining,8289.77,maya,expense,Unknown
+TXN-0326,02-07-2024,Utilities,8507.58,maya,Jeepney fare,PAID
+TXN-0327,25/09/2024,,3976.77,Maya,Lazada,Cancelled
+TXN-0328,21-01-2023,Education,6037.76,CASH,Steam game,pending
+TXN-0329,29-03-2024,Utilities,4559.76,Debit Card,Grab Car,PAID
+TXN-0330,27/02/2023,Shopping,6263.26,gcash,School supplies,pending
+TXN-0331,2023-07-25,Subscriptions,1002.94,GCash,Electricity bill,paid
+TXN-0332,2024-10-12,Savings,6857.6,CASH,Transfer to savings,Unknown
+TXN-0333,2023-09-22,Groceries,3644.23,Bank Transfer,Dentist visit,Cancelled
+TXN-0334,"October 03, 2023",Shopping,5810.75,BDO Online,PLDT fiber,paid
+TXN-0335,18-08-2023,Groceries,12972.16,BDO Online,Electricity bill,Paid
+TXN-0336,09/16/2023,Savings,14146.21,gcash,Dentist visit,
+TXN-0337,2023-11-02,,10164.4,BDO Online,Eye checkup,PAID
+TXN-0338,03/06/2023,Savings,5057.53,,Videoke night,paid
+TXN-0339,"November 02, 2024",RENT,13497.31,BDO Online,Grab Car,Paid
+TXN-0340,16/08/2023,Transportation,3906.21,maya,Water bill,pending
+TXN-0341,2023-10-28,Others,7146.51,BDO Online,misc,Cancelled
+TXN-0342,12/30/2023,Healthcare,11118.96,Bank Transfer,Angkas ride,paid
+TXN-0343,24/02/2023,Savings,4620.14,CASH,MRT/LRT,
+TXN-0344,2024-02-28,Utilities,9317.41,gcash,Emergency fund,PAID
+TXN-0345,14-05-2024, Entertainment,2278.66,,Electricity bill,Pending
+TXN-0346,2024-05-16,Savings,-2668.83,Credit Card,N/A,Cancelled
+TXN-0347,2024-01-18,Groceries,6517.0,GCash,,paid
+TXN-0348,11/16/2023,Food & Dining,-11357.58,Debit Card,PLDT fiber,pending
+TXN-0349,03/20/2024,Transportation,7559.98,Maya,Books,pending
+TXN-0350,23/01/2023,,13522.73,Debit Card,Grab Car,paid
+TXN-0351,2024-08-31,RENT,1864.97,Maya,,Paid
+TXN-0352,04/30/2024,Utilities,,gcash,MRT/LRT,PAID
+TXN-0353,29/09/2024,utilities ,,BDO Online,Emergency fund,PAID
+TXN-0354,09/15/2024,Utilities,6294.01,Cash,School supplies,paid
+TXN-0355,"August 01, 2023",utilities ,12475.85,GCash,misc,
+TXN-0356,14-04-2023,Groceries,61.02,Cash,Transfer to savings,Pending
+TXN-0357,04-01-2024,Transportation,6862.13,Credit Card,McDonald's,PAID
+TXN-0358,"January 02, 2024",Food & Dining,1756.2,BDO Online,Monthly rent,pending
+TXN-0359,"October 06, 2023",food and dining,4039.27,gcash,Lazada,
+TXN-0360,"April 17, 2023",Healthcare,7184.11,,7-Eleven,Cancelled
+TXN-0361,"May 09, 2024",RENT,7250.47,maya,Grab Food,Cancelled
+TXN-0362,16-11-2024,Savings,,GCash,Emergency fund,paid
+TXN-0363,25/07/2024,Education,10329.86,BDO Online,Shopee haul,Cancelled
+TXN-0364,04-09-2023,Groceries,9658.11,Cash,School supplies,pending
+TXN-0365,"August 09, 2024",RENT,774.25,Cash,Books,
+TXN-0366,04/04/2023,Food & Dining,7486.87,gcash,McDonald's,Paid
+TXN-0367,10-04-2024, Entertainment,9570.32,Bank Transfer,7-Eleven,paid
+TXN-0368,16-12-2023, Entertainment,9303.97,BDO Online,PLDT fiber,Paid
+TXN-0369,2024-02-24,Utilities,14467.22,Credit Card,School supplies,Cancelled
+TXN-0370,2024-02-29,Shopping,2954.9,Debit Card,Watsons vitamins,Pending
+TXN-0371,2024-05-25, Entertainment,12565.24,maya,Transfer to savings,Cancelled
+TXN-0372,2023-05-12,Groceries,747.6,Credit Card,expense,Cancelled
+TXN-0373,12-02-2024,RENT,9016.18,maya,Netflix subscription,PAID
+TXN-0374,29/12/2024,Subscriptions,6803.63,,misc,pending
+TXN-0375,2024-12-28,transport,3029.32,Credit Card,Electricity bill,pending
+TXN-0376,14/01/2023,utilities ,8442.96,credit card,Cinema ticket,Unknown
+TXN-0377,2023-05-30,Savings,5725.44,Credit Card,Cinema ticket,PAID
+TXN-0378,24/10/2024, Entertainment,4441.21,BDO Online,misc,paid
+TXN-0379,2024-07-19,Transportation,7673.62,gcash,Uniqlo,pending
+TXN-0129,17/08/2024,Rent,4320.41,credit card,Shopee haul,
+TXN-0381,18-07-2023,Education,13035.37,,Eye checkup,paid
+TXN-0382,23-07-2024,Subscriptions,14752.13,GCash,SM Department Store,PAID
+TXN-0383,02/10/2024,,8768.11,Bank Transfer,,Paid
+TXN-0384,08/07/2023,Rent,4531.3,Bank Transfer,Emergency fund,paid
+TXN-0385,05-01-2024,Rent,7587.0,Debit Card,Watsons vitamins,pending
+TXN-0386,19/10/2024,Food & Dining,11294.78,Bank Transfer,Tuition fee,paid
+TXN-0387,07-07-2024,food and dining,,Cash,Shopee haul,PAID
+TXN-0265,2024-05-04,Food & Dining,8913.32,Cash,SM Department Store,Cancelled
+TXN-0389,2024-06-10,Transportation,5636.87,BDO Online,Water bill,pending
+TXN-0390,04/17/2023,Food & Dining,2527.57,Debit Card,Globe postpaid,Unknown
+TXN-0391,2023-12-06,Rent,10547.09,Credit Card,Grab Food,
+TXN-0392,"October 07, 2024",Education,832.94,gcash,Shopee haul,
+TXN-0393,02/01/2024,Rent,273.03,maya,McDonald's,Pending
+TXN-0394,10/06/2023, Entertainment,11807.64,BDO Online,Grab Food,
+TXN-0395,12/01/2023,Others,11206.37,Credit Card,Videoke night,pending
+TXN-0396,12/19/2023,RENT,,Cash,Videoke night,paid
+TXN-0397,05/07/2023,Education,9696.05,Maya,Water bill,Pending
+TXN-0398,2023-09-14, Entertainment,12773.79,Cash,Cinema ticket,Pending
+TXN-0399,"November 22, 2023",Education,8717.32,maya,SM Supermarket,paid
+TXN-0400,11/17/2023,transport,9252.81,gcash,Monthly rent,Paid
+TXN-0401,"April 18, 2024",transport,10688.74,,Watsons vitamins,
+TXN-0402,2023-09-27,Rent,4595.97,Credit Card,,paid
+TXN-0403,10/07/2024,RENT,13383.74,Debit Card,McDonald's,PAID
+TXN-0404,11-02-2024,Others,11632.45,credit card,Transfer to savings,Pending
+TXN-0405,03/07/2023,Healthcare,9946.92,Credit Card,Tuition fee,Cancelled
+TXN-0406,2023-08-26,Groceries,9898.01,GCash,PLDT fiber,
+TXN-0407,26-10-2024,transport,3525.6,CASH,McDonald's,Paid
+TXN-0408,"October 31, 2024",Savings,14527.25,maya,Electricity bill,Unknown
+TXN-0409,28-12-2023,RENT,9806.98,Debit Card,Emergency fund,Unknown
+TXN-0410,08/05/2023,Entertainment,7242.01,Debit Card,SM Supermarket,PAID
+TXN-0411,"November 22, 2024",Education,5446.1,Bank Transfer,MRT/LRT,
+TXN-0412,18/05/2023,Education,8870.05,maya,expense,Cancelled
+TXN-0294,05-04-2023,Rent,,BDO Online,Tuition fee,Cancelled
+TXN-0414,03/29/2023,RENT,2511.79,maya,Grab Food,PAID
+TXN-0415,21-06-2023,utilities ,14891.78,maya,Electricity bill,PAID
+TXN-0416,03/06/2023,Entertainment,8956.07,Debit Card,Emergency fund,Unknown
+TXN-0417,09/09/2024,Subscriptions,7148.52,Cash,Online course,Cancelled
+TXN-0418,"August 23, 2023",Subscriptions,13456.59,GCash,Emergency fund,Unknown
+TXN-0419,27-03-2023,Utilities,5730.92,Maya,Online course,paid
+TXN-0420,01/20/2024,Food & Dining,-8165.09,Cash,Emergency fund,Paid
+TXN-0421,18-09-2024,Savings,4752.21,credit card,SM Department Store,pending
+TXN-0422,17-09-2023,Groceries,5973.86,credit card,misc,
+TXN-0423,08/08/2023,Utilities,11617.43,CASH,Monthly rent,Pending
+TXN-0424,"May 29, 2023",Transportation,5089.8,BDO Online,Jollibee,Pending
+TXN-0425,20/09/2024,Rent,6541.95,,Shopee haul,Unknown
+TXN-0426,03/11/2024,Healthcare,14453.68,CASH,Jollibee,paid
+TXN-0427,2023-09-02,Education,523.47,BDO Online,McDonald's,pending
+TXN-0428,2024-12-21,RENT,1320.91,Debit Card,Emergency fund,Paid
+TXN-0429,"April 10, 2024",transport,8252.9,Maya,PLDT fiber,paid
+TXN-0430,04/07/2024,Rent,3931.39,Bank Transfer,MRT/LRT,PAID
+TXN-0431,2024-05-08,Education,6652.67,CASH,Books,Paid
+TXN-0432,18-12-2024,Education,5752.45,gcash,Dentist visit,Paid
+TXN-0433,12/29/2023,Rent,1413.28,Credit Card,Online course,pending
+TXN-0434,09/29/2023,Shopping,4050.76,Debit Card,Netflix subscription,paid
+TXN-0435,2024-07-08,Utilities,12527.41,Cash,School supplies,Paid
+TXN-0436,16/08/2023,Savings,5580.52,credit card,Steam game,Unknown
+TXN-0437,04/05/2023,Transportation,7895.52,gcash,Electricity bill,
+TXN-0438,19-09-2024,Shopping,,Cash,Mercury Drug,pending
+TXN-0439,05-03-2024,food and dining,3957.48,CASH,SM Department Store,paid
+TXN-0440,"July 22, 2024",Education,6020.88,,Steam game,paid
+TXN-0441,18/05/2023,Groceries,2957.03,Credit Card,Uniqlo,
+TXN-0442,09-08-2023,Transportation,4749.59,,Monthly rent,Paid
+TXN-0443,"January 21, 2023",transport,9455.34,credit card,Spotify,pending
+TXN-0444,20/11/2024,Healthcare,13013.18,Maya,Dentist visit,pending
+TXN-0445,07/03/2024,Others,11053.16,Credit Card,Monthly rent,pending
+TXN-0446,"September 11, 2024",Education,12736.53,BDO Online,Cinema ticket,PAID
+TXN-0447,01/24/2023,Subscriptions,6684.58,gcash,Monthly rent,Cancelled
+TXN-0448,"March 07, 2023",Rent,9937.1,gcash,Jeepney fare,Pending
+TXN-0449,"November 01, 2024",Rent,414.95,maya,Bus fare,Pending
+TXN-0450,10-11-2024,Entertainment,3726.0,Credit Card,Grab Food,Paid
+TXN-0451,28/08/2024,Savings,4891.52,Credit Card,,Cancelled
+TXN-0452,"April 02, 2023",Others,11238.7,CASH,,paid
+TXN-0453,25/04/2024,Subscriptions,-6194.81,Credit Card,Dentist visit,PAID
+TXN-0252,10/09/2023,Food & Dining,12601.58,Debit Card,Cinema ticket,Paid
+TXN-0455,15-07-2024,utilities ,,maya,PLDT fiber,Paid
+TXN-0456,03/08/2024,RENT,13234.79,Debit Card,Spotify,Pending
+TXN-0457,02/27/2024,Savings,12003.39,,,PAID
+TXN-0458,2023-11-25, Entertainment,2752.46,maya,School supplies,paid
+TXN-0459,2023-08-27,Utilities,,Credit Card,Tuition fee,Paid
+TXN-0460,03/24/2023,Groceries,7413.82,CASH,McDonald's,pending
+TXN-0461,05/05/2023,Shopping,11639.28,Maya,Shopee haul,Paid
+TXN-0462,"April 29, 2024",Shopping,14625.08,Cash,Emergency fund,paid
+TXN-0463,"September 17, 2023",Transportation,4695.4,credit card,Emergency fund,Pending
+TXN-0464,01/16/2023,Shopping,2996.88,Debit Card,SM Department Store,pending
+TXN-0465,2024-01-16,Transportation,8778.76,,Online course,Cancelled
+TXN-0466,"May 09, 2023",Transportation,7508.79,BDO Online,Bus fare,Pending
+TXN-0467,18-05-2023, Entertainment,14725.5,GCash,Shopee haul,pending
+TXN-0468,"November 28, 2023",Groceries,7289.83,Credit Card,,pending
+TXN-0469,08-07-2024,Rent,12473.62,CASH,Cinema ticket,PAID
+TXN-0470,06/03/2023,Food & Dining,11643.25,Bank Transfer,Netflix subscription,pending
+TXN-0471,2023-04-24,Entertainment,2864.24,Bank Transfer,Uniqlo,pending
+TXN-0472,02/02/2023,Transportation,1018.86,CASH,Water bill,Pending
+TXN-0473,01/14/2023,Savings,5841.21,Debit Card,,Pending
+TXN-0474,2024-12-26,Transportation,13927.49,,Uniqlo,pending
+TXN-0475,04/14/2023,Rent,,Cash,Globe postpaid,Pending
+TXN-0476,15/10/2024,Healthcare,2858.12,credit card,Uniqlo,Pending
+TXN-0477,11/04/2024,Healthcare,6891.63,credit card,Lazada,pending
+TXN-0478,09/15/2024,food and dining,9006.74,gcash,SM Department Store,pending
+TXN-0479,2023-01-01,Savings,3224.64,CASH,Tuition fee,Unknown
+TXN-0480,23-01-2023,,8944.53,Debit Card,Globe postpaid,pending
+TXN-0481,29-09-2023,,7678.85,Bank Transfer,Bus fare,Cancelled
+TXN-0482,05/09/2024,RENT,3762.86,Debit Card,SM Supermarket,pending
+TXN-0483,2023-03-22,Utilities,13487.38,Maya,McDonald's,Unknown
+TXN-0484,"October 11, 2024",Utilities,5029.16,Debit Card,,Paid
+TXN-0485,"November 20, 2024",food and dining,7875.26,Debit Card,Bus fare,Paid
+TXN-0486,2023-12-11,utilities ,11297.55,gcash,Bus fare,Cancelled
+TXN-0487,07/05/2024,RENT,11184.82,,Grab Car,Cancelled
+TXN-0488,28/11/2023,Subscriptions,5941.88,Cash,Steam game,Unknown
+TXN-0489,23-06-2023,food and dining,10082.78,BDO Online,Grab Food,PAID
+TXN-0490,2023-06-09,Transportation,14852.58,Debit Card,Water bill,pending
+TXN-0491,"April 05, 2024",,836.98,,MRT/LRT,PAID
+TXN-0108,2024-04-14,Transportation,1653.63,BDO Online,Emergency fund,PAID
+TXN-0493,19/08/2024,Groceries,3193.89,Credit Card,Grab Food,Unknown
+TXN-0494,02-02-2024,Savings,2571.39,BDO Online,Jollibee,Pending
+TXN-0495,25/01/2024,Others,13694.77,BDO Online,Shopee haul,paid
+TXN-0496,02/10/2023,Rent,1512.06,credit card,Books,Paid
+TXN-0497,30/08/2023,Food & Dining,4587.81,Bank Transfer,Dentist visit,PAID
+TXN-0498,"December 16, 2023",Food & Dining,948.91,Maya,PLDT fiber,Cancelled
+TXN-0499,16/11/2023,Education,1335.17,maya,Bus fare,Unknown
+TXN-0500,03/16/2024,Shopping,8142.66,Maya,Emergency fund,Cancelled
+TXN-0501,"February 28, 2024",Utilities,8481.37,Credit Card,Grab Food,pending
+TXN-0502,2023-07-09,Savings,11189.23,Debit Card,Jeepney fare,Cancelled
+TXN-0503,"March 23, 2023",Education,9187.48,Debit Card,Grab Food,pending
+TXN-0504,06/17/2023,Healthcare,12695.15,CASH,Online course,Cancelled
+TXN-0505,03/09/2023,utilities ,6140.67,BDO Online,Water bill,paid
+TXN-0506,12/02/2023,food and dining,14784.7,Debit Card,SM Department Store,Unknown
+TXN-0507,"April 07, 2024",Subscriptions,5718.01,,McDonald's,Pending
+TXN-0508,2024-06-12,RENT,655.39,GCash,misc,Unknown
+TXN-0509,07/12/2024,Others,6604.52,gcash,Cinema ticket,Paid
+TXN-0510,"February 07, 2024",Subscriptions,6964.41,maya,,Cancelled
+TXN-0511,12/09/2024,Shopping,393.18,Cash,Spotify,pending
+TXN-0512,23/01/2024,transport,1870.69,,Shopee haul,Cancelled
+TXN-0513,05-03-2024,Entertainment,11528.54,Credit Card,Electricity bill,Paid
+TXN-0514,"January 13, 2023",Utilities,11534.08,Debit Card,Jollibee,PAID
+TXN-0515,"February 24, 2024",Groceries,7489.66,maya,Online course,
+TXN-0516,02/07/2023,Shopping,9009.53,Credit Card,7-Eleven,pending
+TXN-0517,19-11-2024,Rent,10011.61,gcash,Electricity bill,Cancelled
+TXN-0518,2023-02-06,Healthcare,10378.87,,expense,pending
+TXN-0519,2023-05-18,utilities ,4855.87,Cash,Cinema ticket,
+TXN-0520,10/05/2024,Shopping,4130.79,Cash,N/A,Pending
+TXN-0521,21/09/2024,food and dining,14794.45,maya,Dentist visit,Cancelled
+TXN-0522,"January 25, 2023",Education,10943.19,Debit Card,Jollibee,Pending
+TXN-0523,01/12/2023,utilities ,1786.53,Bank Transfer,Dentist visit,paid
+TXN-0524,10/02/2024,food and dining,3831.17,Cash,Watsons vitamins,pending
+TXN-0525,10/23/2024,food and dining,456.18,CASH,Online course,Paid
+TXN-0526,01-08-2024,food and dining,9415.46,gcash,7-Eleven,PAID
+TXN-0527,"December 14, 2023",transport,300.4,Credit Card,Steam game,Paid
+TXN-0528,"October 06, 2023",Utilities,12639.24,Maya,Mercury Drug,Paid
+TXN-0529,2024-01-19,Others,13158.19,Maya,Electricity bill,Pending
+TXN-0530,10/05/2024,Groceries,-13702.04,Credit Card,Water bill,pending
+TXN-0531,"April 15, 2024",Subscriptions,4923.52,Credit Card,Globe postpaid,Paid
+TXN-0532,2024-04-23,Transportation,,maya,Angkas ride,pending
+TXN-0533,17-07-2023,Others,-11497.38,Debit Card,Mercury Drug,paid
+TXN-0534,31/07/2023,Entertainment,4800.86,Cash,Jollibee,Pending
+TXN-0535,19-09-2024,Others,4790.9,Credit Card,SM Supermarket,PAID
+TXN-0536,02/06/2024,Transportation,,GCash,Angkas ride,Unknown
+TXN-0537,17/11/2024, Entertainment,13371.31,Maya,Watsons vitamins,paid
+TXN-0538,11-04-2024,Rent,13843.3,,Books,Pending
+TXN-0539,02/06/2024,Education,10659.03,maya,Spotify,pending
+TXN-0540,"December 26, 2023", Entertainment,9984.41,Cash,Online course,Pending
+TXN-0541,2024-07-23,Entertainment,2578.61,gcash,Jeepney fare,pending
+TXN-0542,12/15/2023,Education,8000.53,CASH,Shopee haul,Pending
+TXN-0543,29/12/2024,food and dining,8872.73,Debit Card,Electricity bill,Pending
+TXN-0544,13/03/2023,Utilities,1732.56,Credit Card,Videoke night,Unknown
+TXN-0545,23/05/2023,Groceries,12214.72,GCash,Angkas ride,paid
+TXN-0546,04/02/2024,Entertainment,,CASH,,PAID
+TXN-0547,2024-08-19,Others,2951.09,gcash,Dentist visit,Pending
+TXN-0548,21/12/2024,Transportation,7666.15,credit card,7-Eleven,Paid
+TXN-0549,"December 29, 2024",Education,5401.48,maya,Lazada,pending
+TXN-0550,07-06-2023,Entertainment,6539.15,gcash,Eye checkup,Unknown
+TXN-0551,03/28/2023,Food & Dining,10057.59,CASH,SM Department Store,Cancelled
+TXN-0552,"July 19, 2024",utilities ,6249.51,CASH,Transfer to savings,Unknown
+TXN-0553,25/02/2024,Groceries,-3401.6,Debit Card,Transfer to savings,PAID
+TXN-0554,2024-12-08,Groceries,,Cash,expense,
+TXN-0555,"September 09, 2023",Savings,10974.77,Cash,Emergency fund,Pending
+TXN-0556,"April 25, 2024",Others,9962.78,Bank Transfer,,Paid
+TXN-0557,31-07-2024,Others,7049.1,GCash,,PAID
+TXN-0558,2024-05-11,Others,7107.94,maya,Grab Food,PAID
+TXN-0559,09/10/2024,Savings,1171.4,Maya,Jollibee,Pending
+TXN-0560,05/07/2023,Healthcare,11089.73,,Netflix subscription,
+TXN-0561,"November 07, 2024",Entertainment,5155.86,gcash,Shopee haul,paid
+TXN-0562,"April 20, 2024",Transportation,2525.9,Cash,7-Eleven,Cancelled
+TXN-0563,09/26/2023,Education,7154.47,,Shopee haul,
+TXN-0564,28-06-2024,RENT,6532.32,credit card,McDonald's,Pending
+TXN-0565,04/17/2024,food and dining,6488.15,Cash,Spotify,Unknown
+TXN-0566,"January 13, 2023",Healthcare,8839.09,GCash,Jollibee,Pending
+TXN-0567,28/02/2023,Others,1576.53,GCash,Grab Food,Pending
+TXN-0568,03/11/2024,Utilities,12535.18,maya,Grab Car,Unknown
+TXN-0569,13-03-2024,Others,2787.83,Cash,Books,PAID
+TXN-0570,"July 02, 2023",RENT,11715.35,GCash,Spotify,PAID
+TXN-0571,2024-09-20,Groceries,14691.74,credit card,SM Department Store,paid
+TXN-0572,2024-10-30,Savings,10736.7,GCash,School supplies,Cancelled
+TXN-0573,"March 22, 2024",RENT,9975.8,credit card,School supplies,
+TXN-0574,03/08/2024,Food & Dining,11718.44,,Online course,Pending
+TXN-0575,10/24/2023,Rent,5396.6,Bank Transfer,Angkas ride,
+TXN-0576,"March 28, 2023",RENT,609.18,BDO Online,Dentist visit,
+TXN-0577,26/05/2024,Education,2116.35,Cash,,PAID
+TXN-0578,05/02/2023,food and dining,-12180.44,,McDonald's,Unknown
+TXN-0579,"May 25, 2023",Entertainment,10016.4,Debit Card,SM Supermarket,Paid
+TXN-0580,"April 10, 2023",,7078.87,BDO Online,7-Eleven,PAID
+TXN-0581,"July 27, 2023",Utilities,12533.58,maya,PLDT fiber,Pending
+TXN-0582,11/26/2023,Utilities,12541.72,maya,,Cancelled
+TXN-0583,03/25/2024,Entertainment,8904.42,Credit Card,Eye checkup,Cancelled
+TXN-0584,2023-01-07,RENT,629.67,GCash,School supplies,Pending
+TXN-0585,27-05-2023,utilities ,1355.34,CASH,Grab Car,paid
+TXN-0586,04-10-2024,Transportation,6192.23,,School supplies,Pending
+TXN-0587,04/20/2024,Subscriptions,88.46,maya,Eye checkup,paid
+TXN-0588,22-10-2024,Groceries,2921.91,Credit Card,McDonald's,Paid
+TXN-0589,2023-06-11, Entertainment,6531.38,,7-Eleven,Cancelled
+TXN-0590,23-04-2023,food and dining,1758.65,,Mercury Drug,paid
+TXN-0591,03/22/2024,Education,3572.03,maya,School supplies,Paid
+TXN-0592,27-07-2023, Entertainment,9149.31,BDO Online,Dentist visit,PAID
+TXN-0593,30/10/2023, Entertainment,10389.31,Credit Card,Watsons vitamins,paid
+TXN-0594,"August 28, 2024",Education,11922.59,credit card,School supplies,paid
+TXN-0595,08/28/2024,Education,4201.98,gcash,expense,paid
+TXN-0596,"June 27, 2024",Groceries,13475.81,credit card,McDonald's,Unknown
+TXN-0597,16-05-2023,Education,11974.3,GCash,Uniqlo,paid
+TXN-0598,"April 10, 2024",Others,9721.65,CASH,N/A,Paid
+TXN-0599,30-01-2024,transport,13115.5,,Jollibee,Pending
+TXN-0600,11-06-2024,Shopping,4462.92,Cash,Watsons vitamins,Paid
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
